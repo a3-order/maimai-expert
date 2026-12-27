@@ -74,7 +74,7 @@ li .ar{color:var(--ink)}.no .ar{color:var(--sub)}li .me{font-size:13px;margin-to
 li p a{position:relative;z-index:1;color:var(--link);text-decoration:underline;display:inline-block;padding:10px 12px 10px 0}
 .d{display:inline-block;font-size:13px;font-weight:800;border-radius:6px;padding:0 6px;margin-right:6px;background:var(--line);color:var(--ink)}
 .DX{background:#ffb82e;color:#2b0f18}.ST{background:#8ed9f5;color:#2b0f18}
-li svg{width:36px}
+li svg{width:36px;fill:var(--red)}.no svg{fill:light-dark(#bdbdbd,#5c5c5c)}
 .no{color:var(--sub)}.no strong,.no>b{color:var(--sub)}
 #more{display:block;width:100%;max-width:420px;margin:24px auto;font-weight:800;border-color:var(--link);color:var(--link)}
 footer{background:var(--red);color:#fff;margin-top:40px;padding-block:24px;font-size:14px}
@@ -148,7 +148,7 @@ const name=r=>r.title.trim()?r.title:`「${r.title}」(${L.blank})`;
 const jacket=r=>{if(!jac)return '';const n=jac.get(r.title+'\t'+r.artist);if(n==null)return '<i class="j"></i>';
   const s=Math.floor(n/COLS**2),x=n%COLS,y=Math.floor(n/COLS)%COLS;return `<i class="j" style="background-image:url(jackets/${s}.webp);background-position:${x*100/(COLS-1)}% ${y*100/(COLS-1)}%"></i>`};
 const row=r=>{const ot=r.v.slice(1).map((v,i)=>`<a href="https://www.youtube.com/watch?v=${esc(v)}" target="_blank" rel="noopener">${L.alt}${r.v.length>2?' '+(i+1):''}</a>`).join('');
-  return `<li${r.v.length?'':' class="no"'}><b><small>Lv.</small>${esc(r.lv)}${r.c?`<span>${esc(r.c)}</span>`:''}</b>${jacket(r)}<div>${r.v.length?`<a class="t" lang="ja" href="https://www.youtube.com/watch?v=${esc(r.v[0])}" target="_blank" rel="noopener">${esc(name(r))}</a>`:`<strong lang="ja">${esc(name(r))}</strong>`}<p class="ar" lang="ja">${esc(r.artist)}</p><p class="me"><span class="d ${r.type=='DX'||r.type=='ST'?r.type:''}">${esc(r.type)}</span>${r.gone?`<span class="d">${L.del}</span>`:''}${esc(tr(r.ver))}${r.d?`・<span class="mk" lang="ja">${esc(r.d)}</span>`:''}${r.v.length?'':'・'+L.nov}</p>${ot?`<p>${ot}</p>`:''}</div>${r.v.length?'<svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="var(--red)"/><path d="M14 10.5 26 18 14 25.5z" fill="#fff"/></svg>':''}</li>`};
+  return `<li${r.v.length?'':' class="no"'}><b><small>Lv.</small>${esc(r.lv)}${r.c?`<span>${esc(r.c)}</span>`:''}</b>${jacket(r)}<div>${r.v.length?`<a class="t" lang="ja" href="https://www.youtube.com/watch?v=${esc(r.v[0])}" target="_blank" rel="noopener">${esc(name(r))}</a>`:`<strong lang="ja">${esc(name(r))}</strong>`}<p class="ar" lang="ja">${esc(r.artist)}</p><p class="me"><span class="d ${r.type=='DX'||r.type=='ST'?r.type:''}">${esc(r.type)}</span>${r.gone?`<span class="d">${L.del}</span>`:''}${esc(tr(r.ver))}${r.d?`・<span class="mk" lang="ja">${esc(r.d)}</span>`:''}</p>${ot?`<p>${ot}</p>`:''}</div><svg viewBox="0 0 36 36" ${r.v.length?'aria-hidden="true"':`role="img" aria-label="${L.nov}"`}><circle cx="18" cy="18" r="17"/><path d="M14 10.5 26 18 14 25.5z" fill="#fff"/></svg></li>`};
 const cmp={new:(a,b)=>b.i-a.i,old:(a,b)=>a.i-b.i,hi:(a,b)=>b.top-a.top||(b.c||0)-(a.c||0)||b.i-a.i,lo:(a,b)=>a.top-b.top||(a.c||99)-(b.c||99)||b.i-a.i};
 const ja=new Intl.Collator('ja',{numeric:true});cmp.name=(a,b)=>ja.compare(a.title,b.title);
 function draw(){
