@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ja"><head><meta charset="utf-8">
+<title>maimai EXPERT動画検索</title>
+<meta name="description" content="maimaiのEXPERT譜面のプレイ動画を、曲名・レベル・バージョン・譜面製作者などから探せる非公式の検索サイトです。">
+<meta property="og:title" content="maimai EXPERT動画検索"><meta property="og:description" content="maimaiのEXPERT譜面のプレイ動画を、曲名・レベル・バージョン・譜面製作者などから探せる非公式の検索サイトです。"><meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='16' fill='%23d3244b'/%3E%3Cpath d='M12 9l12 7-12 7z' fill='%23fff'/%3E%3C/svg%3E">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@500;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1c0d13);--ink:light-dark(#2b0f18,#ffeef2);--sub:light-dark(#75525d,#c9a3ae);--line:light-dark(#f0d9df,#43252f);--soft:light-dark(#fff0f3,#2e161f);--red:light-dark(#d3244b,#a3173a);--link:light-dark(#c01c42,#ff8ba4);--yel:#ffe04a;--jp:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN","Hiragino Sans","Apple SD Gothic Neo","Malgun Gothic",sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:500 16px/1.5 var(--jp)}
+/* 中国語は字形が違うので端末の書体を使い、曲名とアーティスト名(lang=ja)は日本語の書体のままにする */
+:lang(zh-Hans) body{font-family:"PingFang SC","Microsoft YaHei","Noto Sans SC","Noto Sans CJK SC",sans-serif}
+:lang(zh-Hant) body{font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC","Noto Sans CJK TC",sans-serif}
+:lang(ko) body{word-break:keep-all}
+#list [lang=ja]{font-family:var(--jp);word-break:normal}
+.in{max-width:1160px;margin:auto;padding-inline:16px}
+header{background:var(--red);color:#fff;overflow:hidden}
+header .in{position:relative;padding-block:26px 14px}
+h1{font-size:clamp(30px,6vw,48px);line-height:1.1;font-weight:800;margin:0 0 6px}
+h1 span{display:inline-block}
+header p{margin:0;font-size:15px;max-width:calc(100% - 132px)}
+header svg{position:absolute;right:-74px;top:-46px;width:clamp(200px,32vw,300px)}
+header h1,header p{position:relative}
+#lang{position:absolute;right:16px;bottom:14px;z-index:1;width:120px;min-height:44px;padding:0 8px 0 12px;border:0;border-radius:22px;background:#fff;color:#a3173a;color-scheme:light;font-weight:800}
+#bar{position:sticky;top:0;z-index:3;background:var(--red);padding-block:8px 14px}
+#bar .in{display:flex;gap:8px}
+input,select,button{font:inherit;color:inherit;min-height:46px;border-radius:12px;border:2px solid var(--line);background:var(--bg)}
+#q{flex:1;border-color:transparent;padding:0 16px;font-size:17px;border-radius:23px}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+#bar :focus-visible{outline-color:var(--yel)}
+#reset{background:var(--yel);color:#2b0f18;border:0;border-radius:23px;padding:0 16px;font-weight:800;flex:none}
+#news{background:var(--bg);border-bottom:1px solid var(--line);font-size:14px;line-height:1.5}
+#news summary{position:relative;padding-block:9px;cursor:pointer;list-style:none}#news summary::-webkit-details-marker{display:none}
+#news summary b,#news dt{font-weight:800}#news summary b{margin-right:8px}
+#news summary>span{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#news summary>span:first-child{padding-right:84px;color:var(--link);font-weight:800}
+#news summary i{position:absolute;right:0;top:9px;font-style:normal;color:var(--link);text-decoration:underline}
+#news [open] summary>span:not(:first-child){display:none}
+#news .all{max-height:46vh;overflow:auto;padding-bottom:12px;overscroll-behavior:contain}
+#news h3{font-size:14px;margin:12px 0 0;color:var(--link)}#news dl,#news dd{margin:0}#news dt{margin-top:6px}
+#news dd{overflow-wrap:anywhere;padding-block:3px}#news a{color:var(--link)}
+#f{background:var(--soft);padding-block:16px}
+fieldset{border:0;padding:0;margin:0 0 12px}
+legend,label.s{font-size:14px;font-weight:800;padding:0;margin-bottom:4px;display:block}
+#lv{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+#lv button{padding:3px 0;line-height:1.15;font-weight:800;font-size:18px}
+#lv small{display:block;font-size:13px;font-weight:500;color:var(--sub)}
+#lv button[aria-pressed=true]{background:var(--yel);border-color:var(--yel);color:#2b0f18}
+#lv button[aria-pressed=true] small{color:#2b0f18}
+.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+select{width:100%;padding:0 10px;font-size:16px}
+.c{display:flex;flex-wrap:wrap;gap:0 20px;margin-top:8px}
+.c label{display:flex;align-items:center;gap:8px;min-height:44px;font-size:15px}
+.c input{width:22px;height:22px;min-height:0;accent-color:var(--red)}
+#n{font-weight:800;margin:18px 0 0;font-size:18px}
+#n small{font-size:14px;font-weight:500;color:var(--sub);margin-left:8px}
+h2{font-size:22px;line-height:1.2;margin:24px 0 4px;color:var(--link);font-weight:800}
+ul{list-style:none;margin:0;padding:0;display:grid;column-gap:32px}
+li{position:relative;display:grid;grid-template-columns:68px minmax(0,1fr) 36px;gap:10px;align-items:center;padding:11px 0;border-bottom:1px solid var(--line)}
+li .j{width:52px;height:52px;border-radius:6px;background:var(--line) 0 0/1000% 1000%}
+.jk li{grid-template-columns:68px 52px minmax(0,1fr) 36px}
+@media(max-width:480px){.jk li{grid-template-columns:62px 48px minmax(0,1fr) 28px;gap:8px}.jk .j{width:48px;height:48px}.jk li svg{width:28px}.jk li>b{font-size:21px}}
+li>b{font-size:23px;font-weight:800;line-height:1.1;white-space:nowrap}
+li>b span{display:block;font-size:13px;font-weight:500;color:var(--sub);padding-left:24px;margin-top:3px}
+li>b small{font-size:13px;font-weight:500;color:var(--sub);margin-right:2px}
+li a,li strong{color:var(--ink);font-weight:800;text-decoration:none;overflow-wrap:anywhere;line-height:1.35}
+li a.t::after{content:"";position:absolute;inset:0}
+li p{margin:0;font-size:14px;color:var(--sub);line-height:1.45;overflow-wrap:anywhere}
+li .ar{color:var(--ink)}.no .ar{color:var(--sub)}li .me{font-size:13px;margin-top:5px}
+li p a{position:relative;z-index:1;color:var(--link);text-decoration:underline;display:inline-block;padding:10px 12px 10px 0}
+.d{display:inline-block;font-size:13px;font-weight:800;border-radius:6px;padding:0 6px;margin-right:6px;background:var(--line);color:var(--ink)}
+.DX{background:#ffb82e;color:#2b0f18}.ST{background:#8ed9f5;color:#2b0f18}
+li svg{width:36px}
+.no{color:var(--sub)}.no strong,.no>b{color:var(--sub)}
+#more{display:block;width:100%;max-width:420px;margin:24px auto;font-weight:800;border-color:var(--link);color:var(--link)}
+footer{background:var(--red);color:#fff;margin-top:40px;padding-block:24px;font-size:14px}
+footer p{margin:0 0 8px;max-width:70ch}footer a{color:#fff;font-weight:800}
+@media(max-width:350px){header svg{right:-116px}#lv button{font-size:15px}}
+[hidden]{display:none!important}
+@media(max-width:799px){.g>:last-child{grid-column:1/-1}}
+@media(min-width:800px){.g{grid-template-columns:repeat(5,minmax(0,1fr))}#lv{grid-template-columns:repeat(14,minmax(0,1fr))}#lv button{order:var(--o)}ul{grid-template-columns:repeat(2,minmax(0,1fr))}li:hover{background:var(--soft)}}
+</style></head><body>
+<header><div class="in">
+<svg viewBox="0 0 300 300" aria-hidden="true"><circle cx="150" cy="150" r="146" fill="#fff" opacity=".16"/><circle cx="150" cy="150" r="112" fill="#8d1030"/><circle cx="150" cy="150" r="98" fill="none" stroke="#fff" stroke-width="2" opacity=".7"/><g id="ring"></g><path d="M115 219 150 150" stroke="#8ed9f5" stroke-width="16" stroke-linecap="round"/><circle cx="112" cy="225" r="17" fill="none" stroke="#ff9db4" stroke-width="9"/><circle cx="188" cy="208" r="17" fill="none" stroke="#ffe04a" stroke-width="9"/></svg>
+<h1><span>maimai</span> <span>EXPERT</span> <span data-t="h1">動画検索</span></h1>
+<p id="lead">曲を選ぶと、YouTubeのプレイ動画が開きます。</p><select id="lang" aria-label="Language"><option value="ja" lang="ja">日本語</option><option value="en" lang="en">English</option><option value="zh-Hans" lang="zh-Hans">简体中文</option><option value="zh-Hant" lang="zh-Hant">繁體中文</option><option value="ko" lang="ko">한국어</option></select></div></header>
+<div id="bar"><div class="in"><input id="q" type="search" placeholder="曲名・アーティスト名" aria-label="曲名・アーティスト名で検索" autocomplete="off" enterkeyhint="search"><button id="reset" type="button" data-t="reset">リセット</button></div></div>
+<section id="news" hidden><details class="in"><summary></summary><div class="all"></div></details></section>
+<section id="f" aria-label="絞り込み"><div class="in">
+<fieldset><legend data-t="lv">レベル(複数選べます)</legend><div id="lv"></div></fieldset>
+<div class="g">
+<div><label class="s" for="ver" data-t="ver">追加バージョン</label><select id="ver"><option value="" data-t="all">すべて</option></select></div>
+<div><label class="s" for="genre" data-t="genre">ジャンル</label><select id="genre"><option value="" data-t="all">すべて</option></select></div>
+<div><label class="s" for="type" data-t="type">譜面の種類</label><select id="type"><option value="" data-t="both">ST・DX両方</option><option value="ST" data-t="ST">ST(スタンダード)</option><option value="DX" data-t="DX">DX(でらっくす)</option></select></div>
+<div><label class="s" for="by" data-t="by">譜面製作者</label><select id="by"><option value="" data-t="all">すべて</option></select></div>
+<div><label class="s" for="sort" data-t="sort">並び順</label><select id="sort"><option value="new" data-t="new">追加が新しい順</option><option value="old" data-t="old">追加が古い順</option><option value="hi" data-t="hi">レベルが高い順</option><option value="lo" data-t="lo">レベルが低い順</option><option value="name" data-t="name">曲名順</option></select></div>
+</div>
+<div class="c"><label><input type="checkbox" id="gone" checked><span data-t="gone">削除曲も表示</span></label><label><input type="checkbox" id="none"><span data-t="none">動画がない曲も表示</span></label></div>
+</div></section>
+<main class="in"><p id="n" role="status">読み込み中です…</p><div id="list"></div><button id="more" type="button" hidden></button></main>
+<footer><div class="in"><p><span data-t="vid">動画:</span> <a href="https://www.youtube.com/@a3_order" target="_blank" rel="noopener"><span data-t="ch">YouTubeチャンネル</span> @a3_order</a></p>
+<p><span id="asof"></span> <span data-t="note">レベルの下の小さな数字は譜面定数(細かいレベル)で、有志が調べた非公式の値です。わからない曲には出ません。ST譜面とDX譜面は別の曲として数えています。宴会場と期間限定の曲は含みません。削除曲のレベルは削除時点のもので、ジャンルの絞り込みには出ません。</span></p>
+<p><span data-t="src">曲データの出典:</span> <a href="https://github.com/zvuc/otoge-db" target="_blank" rel="noopener">OTOGE DB</a><span data-t="and">、</span><a href="https://github.com/gekichumai/dxrating" target="_blank" rel="noopener">dxrating</a><span data-t="legal">ほか。個人が作成した非公式のページで、株式会社セガとは関係ありません。</span></p></div></footer>
+<script>
+{
+// ジャケット画像を出すか。外すときは false にして、jackets/ フォルダーを公開先に置かない
+const JACKETS=false,COLS=10;
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+const LV=['7','8','9','10','11','12','13','7+','8+','9+','10+','11+','12+','13+'],PAGE=60,KEY='expert-search-1';
+const num=l=>parseInt(l)+(l.includes('+')?.5:0);
+// 全角/半角、大文字/小文字、ひらがな/カタカナ、アクセント記号の違いを無視する
+const norm=s=>s.normalize('NFKC').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').normalize('NFC').replace(/ø/g,'o').replace(/[ァ-ヶ]/g,c=>String.fromCharCode(c.charCodeAt()-96));
+const bare=s=>s.replace(/[^\p{L}\p{N}]/gu,'');
+// 表示の言葉。日本語はHTMLの文字とja、ほかの言語はすべてここにある。曲名とアーティスト名は訳さない
+const TX={
+ja:{nw:d=>`${d}の更新`,nm:'くわしく',nc:'閉じる',nr:n=>`ほか${n}件`,nk:{video:'動画を追加',new:'新曲',back:'復活した曲',gone:'削除された曲',lv:'レベル変更',c:'譜面定数の変更'},title:'maimai EXPERT動画検索',q:'曲名・アーティスト名',ql:'曲名・アーティスト名で検索',f:'絞り込み',lead:n=>`${n}本のプレイ動画を、曲名・レベル・バージョンから探せます。`,asof:(y,m,d)=>`${y}年${m}月${d}日配信分までの曲を収録。`,n:(n,s)=>s+'曲',zero:'見つかりませんでした',hint:'ことばを短くするか、リセットしてください。',more:s=>`続きを表示(残り${s})`,del:'削除曲',nov:'動画なし',alt:'別の動画',blank:'曲名が空白の曲',wait:'読み込み中です…',err:'曲データを読み込めませんでした。ページを開き直してください。'},
+en:{by:'Chart designer',nw:d=>`Updated ${d}`,nm:'Details',nc:'Close',nr:n=>`and ${n} more`,nk:{video:'Videos added',new:'New songs',back:'Returned',gone:'Removed',lv:'Level changes',c:'Constant changes'},title:'maimai EXPERT Video Search',q:'Song or artist',ql:'Search by song or artist',f:'Filters',lead:n=>`Find ${n} gameplay videos by song, level or version.`,asof:(y,m,d)=>`Covers songs released up to ${['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'][m-1]} ${d}, ${y}.`,n:(n,s)=>s+(n==1?' song':' songs'),zero:'No songs found',hint:'Try a shorter word or reset the filters.',more:s=>`Show more (${s} left)`,del:'Removed',nov:'No video',alt:'Other video',blank:'song with a blank title',wait:'Loading…',err:'Could not load the song data. Please reopen the page.',
+h1:'Video Search',reset:'Reset',lv:'Level (pick any number)',ver:'Version added',genre:'Genre',type:'Chart type',sort:'Sort by',all:'All',both:'ST and DX',ST:'ST (Standard)',DX:'DX (Deluxe)',new:'Newest first',old:'Oldest first',hi:'Highest level',lo:'Lowest level',name:'Song title',gone:'Show removed songs',none:'Show songs without a video',vid:'Videos:',ch:'YouTube channel',note:'The small number under a level is its chart constant (the precise level), an unofficial value found by players; it is left out where unknown. ST and DX charts count as separate songs. Utage charts and limited-time songs are not included. Removed songs show their level at removal and do not appear when filtering by genre.',src:'Song data:',and:', ',legal:' and others. This is an unofficial fan-made page, not affiliated with SEGA.'},
+'zh-Hans':{by:'谱面作者',nw:d=>`${d}更新`,nm:'详情',nc:'收起',nr:n=>`另有${n}项`,nk:{video:'新增视频',new:'新曲',back:'复活乐曲',gone:'删除乐曲',lv:'等级变更',c:'谱面定数变更'},title:'maimai EXPERT 视频搜索',q:'曲名或艺术家',ql:'按曲名或艺术家搜索',f:'筛选',lead:n=>`可按曲名、等级、版本查找${n}个游玩视频。`,asof:(y,m,d)=>`收录截至${y}年${m}月${d}日上线的乐曲。`,n:(n,s)=>s+'首',zero:'没有找到乐曲',hint:'请缩短关键词，或重置筛选条件。',more:s=>`显示更多（剩余${s}首）`,del:'已删除',nov:'无视频',alt:'其他视频',blank:'曲名为空白的乐曲',wait:'正在加载…',err:'无法加载乐曲数据，请重新打开页面。',
+h1:'视频搜索',reset:'重置',lv:'等级（可多选）',ver:'追加版本',genre:'分类',type:'谱面类型',sort:'排序',all:'全部',both:'ST和DX',ST:'ST（标准谱面）',DX:'DX（DX谱面）',new:'从新到旧',old:'从旧到新',hi:'等级从高到低',lo:'等级从低到高',name:'按曲名',gone:'显示已删除的乐曲',none:'显示没有视频的乐曲',vid:'视频：',ch:'YouTube频道',note:'等级下方的小数字是谱面定数（更精确的等级），由玩家整理，并非官方数据；不明的乐曲不显示。ST谱面和DX谱面按不同的乐曲计算。不包含宴会场谱面和限时乐曲。已删除乐曲显示的是删除时的等级，按分类筛选时不会出现。',src:'乐曲数据来源：',and:'、',legal:'等。本页面由个人制作，并非官方页面，与世嘉公司无关。'},
+'zh-Hant':{by:'譜面作者',nw:d=>`${d}更新`,nm:'詳細',nc:'收合',nr:n=>`另有${n}項`,nk:{video:'新增影片',new:'新曲',back:'復活樂曲',gone:'刪除樂曲',lv:'等級變更',c:'譜面定數變更'},title:'maimai EXPERT 影片搜尋',q:'曲名或演出者',ql:'以曲名或演出者搜尋',f:'篩選',lead:n=>`可依曲名、等級、版本尋找${n}部遊玩影片。`,asof:(y,m,d)=>`收錄截至${y}年${m}月${d}日上線的樂曲。`,n:(n,s)=>s+'首',zero:'找不到樂曲',hint:'請縮短關鍵字，或重設篩選條件。',more:s=>`顯示更多（剩餘${s}首）`,del:'已刪除',nov:'無影片',alt:'其他影片',blank:'曲名為空白的樂曲',wait:'載入中…',err:'無法載入樂曲資料，請重新開啟頁面。',
+h1:'影片搜尋',reset:'重設',lv:'等級（可複選）',ver:'追加版本',genre:'分類',type:'譜面類型',sort:'排序',all:'全部',both:'ST和DX',ST:'ST（標準譜面）',DX:'DX（DX譜面）',new:'從新到舊',old:'從舊到新',hi:'等級從高到低',lo:'等級從低到高',name:'依曲名',gone:'顯示已刪除的樂曲',none:'顯示沒有影片的樂曲',vid:'影片：',ch:'YouTube頻道',note:'等級下方的小數字是譜面定數（更精確的等級），由玩家整理，並非官方資料；不明的樂曲不顯示。ST譜面和DX譜面視為不同的樂曲計算。不包含宴會場譜面和期間限定樂曲。已刪除樂曲顯示的是刪除時的等級，依分類篩選時不會出現。',src:'樂曲資料來源：',and:'、',legal:'等。本頁面由個人製作，並非官方頁面，與SEGA公司無關。'},
+ko:{by:'채보 제작자',nw:d=>`${d} 업데이트`,nm:'자세히',nc:'닫기',nr:n=>`외 ${n}건`,nk:{video:'영상 추가',new:'신곡',back:'부활곡',gone:'삭제곡',lv:'레벨 변경',c:'채보 상수 변경'},title:'maimai EXPERT 영상 검색',q:'곡명 또는 아티스트',ql:'곡명 또는 아티스트로 검색',f:'필터',lead:n=>`플레이 영상 ${n}개를 곡명, 레벨, 버전으로 찾을 수 있습니다.`,asof:(y,m,d)=>`${y}년 ${m}월 ${d}일까지 추가된 곡을 수록했습니다.`,n:(n,s)=>s+'곡',zero:'곡을 찾지 못했습니다',hint:'검색어를 줄이거나 초기화해 주세요.',more:s=>`더 보기(${s}곡 남음)`,del:'삭제곡',nov:'영상 없음',alt:'다른 영상',blank:'곡명이 공백인 곡',wait:'불러오는 중…',err:'곡 데이터를 불러오지 못했습니다. 페이지를 다시 열어 주세요.',
+h1:'영상 검색',reset:'초기화',lv:'레벨(여러 개 선택 가능)',ver:'추가 버전',genre:'장르',type:'채보 종류',sort:'정렬',all:'전체',both:'ST·DX 모두',ST:'ST(스탠다드)',DX:'DX(디럭스)',new:'최신순',old:'오래된 순',hi:'레벨 높은 순',lo:'레벨 낮은 순',name:'곡명순',gone:'삭제곡도 표시',none:'영상이 없는 곡도 표시',vid:'영상:',ch:'YouTube 채널',note:'레벨 아래의 작은 숫자는 채보 상수(세부 레벨)로, 플레이어들이 조사한 비공식 값입니다. 알 수 없는 곡에는 표시되지 않습니다. ST 채보와 DX 채보는 서로 다른 곡으로 셉니다. 연회장(宴) 채보와 기간 한정 곡은 포함하지 않습니다. 삭제곡의 레벨은 삭제 당시의 값이며, 장르로 필터링하면 표시되지 않습니다.',src:'곡 데이터 출처:',and:', ',legal:' 등. 개인이 만든 비공식 페이지이며 주식회사 세가와는 관계가 없습니다.'}};
+// バージョン名とジャンル名の訳。言語ごとの訳がなければ英語の名前を使う
+const NAME={en:{'でらっくす':'maimai DX','でらっくす PLUS':'maimai DX PLUS','POPS＆アニメ':'POPS & ANIME','niconico＆ボーカロイド':'niconico & VOCALOID','東方Project':'Touhou Project','ゲーム＆バラエティ':'GAME & VARIETY','オンゲキ＆CHUNITHM':'O.N.G.E.K.I. & CHUNITHM'},
+'zh-Hans':{'POPS＆アニメ':'流行 & 动漫','東方Project':'东方Project','ゲーム＆バラエティ':'游戏 & 综艺','オンゲキ＆CHUNITHM':'音击 & 中二节奏'},
+'zh-Hant':{'POPS＆アニメ':'流行 & 動漫','東方Project':'東方Project','ゲーム＆バラエティ':'遊戲 & 綜藝'},
+ko:{'POPS＆アニメ':'POPS & 애니메이션','東方Project':'동방 Project','ゲーム＆バラエティ':'게임 & 버라이어티','オンゲキ＆CHUNITHM':'온게키 & CHUNITHM'}};
+const guess=l=>/^ja/i.test(l)?'ja':/^ko/i.test(l)?'ko':/^zh/i.test(l)?/hant|tw|hk|mo/i.test(l)?'zh-Hant':'zh-Hans':'en';
+let lang=guess(navigator.language),L=TX[lang];
+const tr=s=>lang=='ja'?s:NAME[lang][s]||NAME.en[s]||s;
+const fixed=[...document.querySelectorAll('[data-t]')].map(e=>[e,e.textContent]);
+const sels=['ver','genre','type','by','sort'],chks=['gone','none'];
+let jac=null,data=[],shown=PAGE,lv=new Set;
+$('ring').innerHTML=[...Array(8)].map((_,i)=>{const a=(i+.5)*Math.PI/4;return `<circle cx="${150+129*Math.cos(a)}" cy="${150+129*Math.sin(a)}" r="13" fill="#fff"/>`}).join('');
+$('lv').innerHTML=LV.map(l=>`<button type="button" id="lv-${l.replace('+','p')}" data-l="${l}" aria-pressed="false" style="--o:${num(l)*2}"><span>${l}</span><small></small></button>`).join('');
+const state=()=>({lang,q:$('q').value,lv:[...lv],...Object.fromEntries(sels.map(i=>[i,$(i).value])),...Object.fromEntries(chks.map(i=>[i,$(i).checked]))});
+const put=s=>{$('q').value=s.q||'';lv=new Set((s.lv||[]).filter(l=>LV.includes(l)));
+  for(const i of sels){$(i).value=s[i]||(i=='sort'?'new':'');if($(i).selectedIndex<0)$(i).selectedIndex=0}
+  $('gone').checked=s.gone!==false;$('none').checked=!!s.none};
+// 曲名が空白だけの曲は、押せるように説明を添える
+const name=r=>r.title.trim()?r.title:`「${r.title}」(${L.blank})`;
+const jacket=r=>{if(!jac)return '';const n=jac.get(r.title+'\t'+r.artist);if(n==null)return '<i class="j"></i>';
+  const s=Math.floor(n/COLS**2),x=n%COLS,y=Math.floor(n/COLS)%COLS;return `<i class="j" style="background-image:url(jackets/${s}.webp);background-position:${x*100/(COLS-1)}% ${y*100/(COLS-1)}%"></i>`};
+const row=r=>{const ot=r.v.slice(1).map((v,i)=>`<a href="https://www.youtube.com/watch?v=${esc(v)}" target="_blank" rel="noopener">${L.alt}${r.v.length>2?' '+(i+1):''}</a>`).join('');
+  return `<li${r.v.length?'':' class="no"'}><b><small>Lv.</small>${esc(r.lv)}${r.c?`<span>${esc(r.c)}</span>`:''}</b>${jacket(r)}<div>${r.v.length?`<a class="t" lang="ja" href="https://www.youtube.com/watch?v=${esc(r.v[0])}" target="_blank" rel="noopener">${esc(name(r))}</a>`:`<strong lang="ja">${esc(name(r))}</strong>`}<p class="ar" lang="ja">${esc(r.artist)}</p><p class="me"><span class="d ${r.type=='DX'||r.type=='ST'?r.type:''}">${esc(r.type)}</span>${r.gone?`<span class="d">${L.del}</span>`:''}${esc(tr(r.ver))}${r.d?`・<span class="mk" lang="ja">${esc(r.d)}</span>`:''}${r.v.length?'':'・'+L.nov}</p>${ot?`<p>${ot}</p>`:''}</div>${r.v.length?'<svg viewBox="0 0 36 36" aria-hidden="true"><circle cx="18" cy="18" r="17" fill="var(--red)"/><path d="M14 10.5 26 18 14 25.5z" fill="#fff"/></svg>':''}</li>`};
+const cmp={new:(a,b)=>b.i-a.i,old:(a,b)=>a.i-b.i,hi:(a,b)=>b.top-a.top||(b.c||0)-(a.c||0)||b.i-a.i,lo:(a,b)=>a.top-b.top||(a.c||99)-(b.c||99)||b.i-a.i};
+const ja=new Intl.Collator('ja',{numeric:true});cmp.name=(a,b)=>ja.compare(a.title,b.title);
+function draw(){
+  const s=state(),words=norm(s.q).split(/\s+/).filter(Boolean).map(w=>[w,bare(w)]);
+  const base=data.filter(r=>(s.none||r.v.length)&&(s.gone||!r.gone)&&(!s.ver||r.ver==s.ver)&&(!s.genre||r.genre==s.genre)&&(!s.type||r.type.includes(s.type))&&(!s.by||r.mk.includes(s.by))&&words.every(([w,b])=>r.key.includes(w)||b&&r.bare.includes(b)));
+  for(const b of $('lv').children){const l=b.dataset.l;b.setAttribute('aria-pressed',lv.has(l));b.lastChild.textContent=base.filter(r=>r.lvs.includes(l)).length}
+  const hit=base.filter(r=>!lv.size||r.lvs.some(l=>lv.has(l))).sort(cmp[s.sort]),part=hit.slice(0,shown);
+  $('n').innerHTML=hit.length?L.n(hit.length,hit.length.toLocaleString()):`${L.zero}<small>${L.hint}</small>`;
+  const groups=[],by=s.sort=='new'||s.sort=='old'?r=>tr(r.ver):s.sort=='name'?()=>'':r=>'Lv.'+r.lv;
+  for(const r of part){const k=by(r);if(!groups.length||groups.at(-1).k!=k)groups.push({k,r:[]});groups.at(-1).r.push(r)}
+  $('list').innerHTML=groups.map(g=>(g.k?`<h2>${esc(g.k)}</h2>`:'')+`<ul>${g.r.map(row).join('')}</ul>`).join('');
+  const rest=hit.length-part.length;$('more').hidden=!rest;$('more').textContent=L.more(rest.toLocaleString());
+  try{localStorage.setItem(KEY,JSON.stringify(s))}catch{}
+}
+// 上部の更新欄。news.json は maimai-update/update.py が作る(新しい順)。閉じた状態は最大4行
+let news=[];
+const day=d=>new Intl.DateTimeFormat(lang,{month:'numeric',day:'numeric',weekday:'short',timeZone:'UTC'}).format(new Date(d+'T00:00:00Z'));
+const count=(e,k)=>e.n?.[k]||e[k].length;
+function drawNews(){
+  $('news').hidden=!news.length;if(!news.length)return;
+  const K=Object.keys(L.nk),box=$('news').firstElementChild,e=news[0],has=K.filter(k=>e[k]?.length);
+  const nm=x=>`<span lang="ja">${esc(name({title:x.t}))}</span>`,line=k=>`<span><b>${L.nk[k]} ${count(e,k)}</b>${e[k].slice(0,12).map(nm).join(' / ')}</span>`;
+  const rest=has.slice(2);
+  box.firstElementChild.innerHTML=`<span>${esc(L.nw(day(e.date)))}</span>${has.slice(0,2).map(line).join('')}${rest.length==1?line(rest[0]):rest.length?`<span>${rest.map(k=>`<b>${L.nk[k]} ${count(e,k)}</b>`).join('')}</span>`:''}<i>${box.open?L.nc:L.nm}</i>`;
+  const item=(x,k)=>`<dd>${x.id?`<a href="https://www.youtube.com/watch?v=${esc(x.id)}" target="_blank" rel="noopener">${nm(x)}</a>`:nm(x)} <span class="d ${x.y=='DX'||x.y=='ST'?x.y:''}">${esc(x.y)}</span>${k=='lv'||k=='c'?`${esc(x.a||'–')} → ${esc(x.b||'–')}`:x.lv?'Lv.'+esc(x.lv):''}</dd>`;
+  box.lastElementChild.innerHTML=news.map((e,i)=>(i?`<h3>${esc(L.nw(day(e.date)))}</h3>`:'')+'<dl>'+K.filter(k=>e[k]?.length).map(k=>`<dt>${L.nk[k]} ${count(e,k)}</dt>${e[k].map(x=>item(x,k)).join('')}${count(e,k)>e[k].length?`<dd>${L.nr(count(e,k)-e[k].length)}</dd>`:''}`).join('')+'</dl>').join('');
+}
+$('news').firstElementChild.addEventListener('toggle',drawNews);
+fetch('news.json').then(r=>r.ok?r.json():[]).then(n=>{news=n;drawNews()}).catch(()=>{});
+function words(){
+  L=TX[lang];document.documentElement.lang=lang;document.title=L.title;
+  for(const [e,ja] of fixed)e.textContent=lang=='ja'?ja:L[e.dataset.t];
+  $('lang').value=lang;$('q').placeholder=L.q;$('q').ariaLabel=L.ql;$('f').ariaLabel=L.f;drawNews();
+  for(const i of ['ver','genre'])for(const o of $(i).options)if(o.value)o.textContent=tr(o.value);
+  if(!data.length){$('n').textContent=L.wait;return}
+  $('lead').textContent=L.lead(data.reduce((n,r)=>n+r.v.length,0).toLocaleString());
+  $('asof').textContent=L.asof(...data.at(-1).date.split('-').map(Number));
+}
+const change=()=>{shown=PAGE;draw();const y=$('f').offsetTop-$('bar').offsetHeight;if(scrollY>y)scrollTo(0,y)};
+$('q').addEventListener('input',change);
+$('q').addEventListener('keydown',e=>{if(e.key=='Enter'&&!e.isComposing)e.target.blur()});
+for(const i of [...sels,...chks])$(i).addEventListener('change',change);
+$('lv').addEventListener('click',e=>{const l=e.target.closest('button')?.dataset.l;if(!l)return;lv.has(l)?lv.delete(l):lv.add(l);change()});
+$('reset').addEventListener('click',()=>{put({});change()});
+$('lang').addEventListener('change',()=>{lang=$('lang').value;words();if(data.length)draw()});
+$('more').addEventListener('click',()=>{shown+=PAGE;draw()});
+const start=async saved=>{
+  if(!saved)try{saved=JSON.parse(localStorage.getItem(KEY))}catch{}
+  if(Object.hasOwn(TX,saved?.lang))lang=saved.lang;
+  words();
+  try{
+    const [res,j]=await Promise.all([fetch('data.json'),JACKETS?fetch('jackets/index.json').then(x=>x.ok?x.json():null).catch(()=>null):null]);
+    if(!res.ok)throw Error(res.status);data=await res.json();
+    if(j){jac=new Map(j.map(([t,a,n])=>[t+'\t'+a,n]));$('list').className='jk'}
+    data.forEach((r,i)=>{r.i=i;r.lvs=r.lv.split('／');r.top=Math.max(...r.lvs.map(num));r.key=norm((r.title.trim()?r.title:r.title+Object.values(TX).map(t=>t.blank).join(' '))+' '+r.artist);r.bare=bare(norm(r.title))+' '+bare(norm(r.artist))});
+    const vers=[...new Set(data.map(r=>r.ver))].reverse(),gen=[...new Set(data.map(r=>r.genre).filter(Boolean))];
+    // 合作の譜面(「AとB」「A vs B」など)は、それぞれの製作者の絞り込みに出す
+    const all=new Set(data.map(r=>r.d).filter(Boolean)),cnt={};
+    for(const r of data){const p=(r.d||'').split(/と| vs | [&＆] /);r.mk=p.length>1&&p.every(x=>all.has(x))?p:r.d?[r.d]:[];for(const x of r.mk)cnt[x]=(cnt[x]||0)+1}
+    const mks=Object.keys(cnt).sort((a,b)=>cnt[b]-cnt[a]||ja.compare(a,b));
+    for(const [i,a] of [['ver',vers],['genre',gen],['by',mks]])for(const x of a)$(i).add(new Option(x,x));
+    words();put(saved||{});draw();
+  }catch(e){$('n').textContent=L.err;console.error(e)}
+};
+const hot=window.claude?.hot;hot?.snapshot?.(state);
+hot?.ready?hot.ready(start):start(hot?.data);
+}
+</script></body></html>
