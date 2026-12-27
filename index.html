@@ -99,7 +99,7 @@ footer p{margin:0 0 8px;max-width:70ch}footer a{color:#fff;font-weight:800}
 <div><label class="s" for="by" data-t="by">譜面製作者</label><select id="by"><option value="" data-t="all">すべて</option></select></div>
 <div><label class="s" for="sort" data-t="sort">並び順</label><select id="sort"><option value="new" data-t="new">追加が新しい順</option><option value="old" data-t="old">追加が古い順</option><option value="hi" data-t="hi">レベルが高い順</option><option value="lo" data-t="lo">レベルが低い順</option><option value="name" data-t="name">曲名順</option></select></div>
 </div>
-<div class="c"><label><input type="checkbox" id="gone" checked><span data-t="gone">削除曲も表示</span></label><label><input type="checkbox" id="none"><span data-t="none">動画がない曲も表示</span></label></div>
+<div class="c"><label><input type="checkbox" id="gone"><span data-t="gone">削除曲も表示</span></label><label><input type="checkbox" id="none" checked><span data-t="none">動画がない曲も表示</span></label></div>
 </div></section>
 <main class="in"><p id="n" role="status">読み込み中です…</p><div id="list"></div><button id="more" type="button" hidden></button></main>
 <footer><div class="in"><p><span data-t="vid">動画:</span> <a href="https://www.youtube.com/@a3_order" target="_blank" rel="noopener"><span data-t="ch">YouTubeチャンネル</span> @a3_order</a></p>
@@ -142,7 +142,7 @@ $('lv').innerHTML=LV.map(l=>`<button type="button" id="lv-${l.replace('+','p')}"
 const state=()=>({lang,q:$('q').value,lv:[...lv],...Object.fromEntries(sels.map(i=>[i,$(i).value])),...Object.fromEntries(chks.map(i=>[i,$(i).checked]))});
 const put=s=>{$('q').value=s.q||'';lv=new Set((s.lv||[]).filter(l=>LV.includes(l)));
   for(const i of sels){$(i).value=s[i]||(i=='sort'?'new':'');if($(i).selectedIndex<0)$(i).selectedIndex=0}
-  $('gone').checked=s.gone!==false;$('none').checked=!!s.none};
+  $('gone').checked=!!s.gone;$('none').checked=s.none!==false};
 // 曲名が空白だけの曲は、押せるように説明を添える
 const name=r=>r.title.trim()?r.title:`「${r.title}」(${L.blank})`;
 const jacket=r=>{if(!jac)return '';const n=jac.get(r.title+'\t'+r.artist);if(n==null)return '<i class="j"></i>';
