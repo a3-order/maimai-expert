@@ -24,6 +24,9 @@ h1 span{display:inline-block}
 header p{margin:0;font-size:15px;max-width:calc(100% - 132px)}
 header svg{position:absolute;right:-74px;top:-46px;width:clamp(200px,32vw,300px)}
 header h1,header p{position:relative}
+/* 英語と中国語の見出しは長いので、言語の選択欄や飾りに重ならない大きさにする */
+@media(min-width:470px){:lang(zh-Hans) h1,:lang(zh-Hant) h1{font-size:clamp(24px,min(6vw,calc((100vw - 170px)/12.3)),48px)}}
+@media(min-width:530px){:lang(en) h1{font-size:clamp(25px,calc((100vw - 190px)/14.6),48px)}}
 #lang{position:absolute;right:16px;bottom:14px;z-index:1;width:120px;min-height:44px;padding:0 8px 0 12px;border:0;border-radius:22px;background:#fff;color:#a3173a;color-scheme:light;font-weight:800}
 #bar{position:sticky;top:0;z-index:3;background:var(--red);padding-block:8px 14px}
 #bar .in{display:flex;gap:8px}
