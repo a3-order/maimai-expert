@@ -219,4 +219,12 @@ const start=async saved=>{
 const hot=window.claude?.hot;hot?.snapshot?.(state);
 hot?.ready?hot.ready(start):start(hot?.data);
 }
+// アクセス数の計測(GoatCounter)。GCにサイトコードを入れると、公開サイトでだけ数える。空なら何もしない
+{
+const GC='a3-order';
+if(GC&&location.hostname=='a3-order.github.io'){
+  window.goatcounter={path:'/maimai-expert/'};
+  const s=document.createElement('script');s.async=true;s.dataset.goatcounter=`https://${GC}.goatcounter.com/count`;s.src='https://gc.zgo.at/count.js';document.head.append(s);
+}
+}
 </script></body></html>
